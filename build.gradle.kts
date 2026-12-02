@@ -3,38 +3,16 @@ import com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar
 group = "no.nav.syfo"
 version = "1.0"
 
-val kluentVersion = "1.73"
-val ktorVersion = "3.6.1"
-val prometheusVersion = "0.16.0"
-val micrometerVersion = "1.18.0"
-val kotestVersion = "6.2.7"
-val kotestExtensionsVersion = "2.0.0"
-val testcontainersVersion = "1.21.4"
-val mockkVersion = "1.14.12"
-val slf4jVersion = "2.0.20"
-val logbackVersion = "1.6.8"
-val javaxVersion = "2.1.1"
-val logstashEncoderVersion = "9.0"
-val postgresVersion = "42.7.15"
-val hikariVersion = "7.1.0"
-val flywayVersion = "13.13.0"
-val vaultJdbcVersion = "1.3.9"
-val jacksonVersion = "2.23.0"
-val kafkaVersion = "4.4.0"
-val brukernotifikasjonerBuilderVersion = "2.2.0"
-val kotlinVersion = "2.4.21"
-val graphqlApolloVersion = "5.2.0"
-
 val githubUser: String by project
 val githubPassword: String by project
 
 plugins {
-    kotlin("jvm") version "2.4.21"
+    alias(libs.plugins.kotlin.jvm)
     id("java")
-    id("org.jetbrains.kotlin.plugin.allopen") version "2.4.21"
-    id("com.gradleup.shadow") version "9.6.1"
-    id("com.apollographql.apollo") version "5.2.0"
-    id("org.jlleitschuh.gradle.ktlint") version "14.2.0"
+    alias(libs.plugins.kotlin.allopen)
+    alias(libs.plugins.shadow)
+    alias(libs.plugins.apollo)
+    alias(libs.plugins.ktlint)
 }
 
 kotlin {
@@ -54,65 +32,65 @@ repositories {
 
 dependencies {
     // Ktor server
-    implementation("io.ktor:ktor-server-content-negotiation:$ktorVersion")
-    implementation("io.ktor:ktor-client-content-negotiation:$ktorVersion")
-    implementation("io.ktor:ktor-serialization-jackson:$ktorVersion")
-    implementation("io.ktor:ktor-server-auth:$ktorVersion")
-    implementation("io.ktor:ktor-server-auth-jwt:$ktorVersion")
-    implementation("io.ktor:ktor-server-netty-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-client-apache-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-client-core-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-client-cio-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-client-jackson-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-client-logging-jvm:$ktorVersion")
-    implementation("io.ktor:ktor-serialization-kotlinx-json:$ktorVersion")
+    implementation(libs.ktor.server.content.negotiation)
+    implementation(libs.ktor.client.content.negotiation)
+    implementation(libs.ktor.serialization.jackson)
+    implementation(libs.ktor.server.auth)
+    implementation(libs.ktor.server.auth.jwt)
+    implementation(libs.ktor.server.netty.jvm)
+    implementation(libs.ktor.client.apache.jvm)
+    implementation(libs.ktor.client.core.jvm)
+    implementation(libs.ktor.client.cio.jvm)
+    implementation(libs.ktor.client.jackson.jvm)
+    implementation(libs.ktor.client.logging.jvm)
+    implementation(libs.ktor.serialization.kotlinx.json)
 
     // API
-    implementation("javax.ws.rs:javax.ws.rs-api:$javaxVersion")
+    implementation(libs.javax.ws.rs.api)
 
     // Logging
-    implementation("org.slf4j:slf4j-api:$slf4jVersion")
-    implementation("ch.qos.logback:logback-classic:$logbackVersion")
-    implementation("net.logstash.logback:logstash-logback-encoder:$logstashEncoderVersion")
+    implementation(libs.slf4j.api)
+    implementation(libs.logback.classic)
+    implementation(libs.logstash.logback.encoder)
 
     // Metrics and Prometheus
-    implementation("io.micrometer:micrometer-registry-prometheus:$micrometerVersion")
-    implementation("io.prometheus:simpleclient_common:$prometheusVersion")
-    implementation("io.prometheus:simpleclient_hotspot:$prometheusVersion")
-    implementation("io.prometheus:simpleclient_pushgateway:$prometheusVersion")
+    implementation(libs.micrometer.registry.prometheus)
+    implementation(libs.prometheus.simpleclient.common)
+    implementation(libs.prometheus.simpleclient.hotspot)
+    implementation(libs.prometheus.simpleclient.pushgateway)
 
     // Database
-    implementation("org.postgresql:postgresql:$postgresVersion")
-    implementation("com.zaxxer:HikariCP:$hikariVersion")
-    implementation("org.flywaydb:flyway-core:$flywayVersion")
-    implementation("org.flywaydb:flyway-database-postgresql:$flywayVersion")
+    implementation(libs.postgresql)
+    implementation(libs.hikaricp)
+    implementation(libs.flyway.core)
+    implementation(libs.flyway.database.postgresql)
 
     // JSON parsing
-    implementation("com.fasterxml.jackson.core:jackson-databind:$jacksonVersion")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonVersion")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jacksonVersion")
+    implementation(libs.jackson.databind)
+    implementation(libs.jackson.module.kotlin)
+    implementation(libs.jackson.datatype.jsr310)
 
     // Kafka
-    implementation("org.apache.kafka:kafka-clients:$kafkaVersion")
-    implementation("org.apache.kafka:kafka_2.13:$kafkaVersion") {
+    implementation(libs.kafka.clients)
+    implementation(libs.kafka.scala) {
         exclude(group = "log4j")
     }
-    implementation("no.nav.tms.varsel:kotlin-builder:$brukernotifikasjonerBuilderVersion")
+    implementation(libs.tms.varsel.kotlin.builder)
 
     // GraphQL
-    implementation("com.apollographql.apollo:apollo-runtime:$graphqlApolloVersion")
+    implementation(libs.apollo.runtime)
 
     // Test
     testImplementation(kotlin("test"))
-    testImplementation("org.amshove.kluent:kluent:$kluentVersion")
-    testImplementation("io.mockk:mockk:$mockkVersion")
-    testImplementation("org.jetbrains.kotlin:kotlin-test:$kotlinVersion")
-    testImplementation("io.ktor:ktor-server-test-host-jvm:$ktorVersion")
-    testImplementation("io.kotest:kotest-runner-junit5-jvm:$kotestVersion")
-    testImplementation("io.kotest:kotest-assertions-core:$kotestVersion")
-    testImplementation("io.kotest:kotest-property:$kotestVersion")
-    testImplementation("io.kotest.extensions:kotest-assertions-ktor:$kotestExtensionsVersion")
-    testImplementation("org.testcontainers:postgresql:$testcontainersVersion")
+    testImplementation(libs.kluent)
+    testImplementation(libs.mockk)
+    testImplementation(libs.kotlin.test)
+    testImplementation(libs.ktor.server.test.host.jvm)
+    testImplementation(libs.kotest.runner.junit5.jvm)
+    testImplementation(libs.kotest.assertions.core)
+    testImplementation(libs.kotest.property)
+    testImplementation(libs.kotest.assertions.ktor)
+    testImplementation(libs.testcontainers.postgresql)
 }
 
 configurations.implementation {
