@@ -1,6 +1,11 @@
 name: deploy-job
 
-on: push
+on:
+  push:
+  schedule:
+    # Daily rebuild picks up the latest patched base image.
+    - cron: "10 5 * * *"
+      timezone: "Europe/Oslo"
 
 jobs:
   test:
