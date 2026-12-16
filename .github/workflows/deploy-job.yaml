@@ -2,6 +2,9 @@ name: deploy-job
 
 on:
   push:
+    # Queue commits are verified by the main build workflow without publication.
+    branches-ignore: ["gh-readonly-queue/**"]
+    tags: ["**"]
   schedule:
     # Daily rebuild picks up the latest patched base image.
     - cron: "10 5 * * *"
