@@ -2,7 +2,7 @@
 apollo = "5.2.0"
 flyway = "13.14.0"
 hikaricp = "7.1.0"
-jackson = "2.23.0"
+jackson = "2.23.1"
 jackson3 = "3.3.0"
 javax-ws-rs = "2.1.1"
 kafka = "4.4.0"
