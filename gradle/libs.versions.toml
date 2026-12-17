@@ -14,6 +14,7 @@ ktlint = "15.0.1"
 ktor = "3.6.2"
 logback = "1.6.8"
 lz4-java = "1.16.0"
+snappy-java = "1.1.10.12"
 logstash-logback-encoder = "9.0"
 micrometer = "1.18.0"
 mockk = "1.14.13"
@@ -59,6 +60,7 @@ ktor-server-test-host-jvm = { module = "io.ktor:ktor-server-test-host-jvm", vers
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
 logstash-logback-encoder = { module = "net.logstash.logback:logstash-logback-encoder", version.ref = "logstash-logback-encoder" }
 lz4-java = { module = "at.yawk.lz4:lz4-java", version.ref = "lz4-java" }
+snappy-java = { module = "org.xerial.snappy:snappy-java", version.ref = "snappy-java" }
 micrometer-registry-prometheus = { module = "io.micrometer:micrometer-registry-prometheus", version.ref = "micrometer" }
 mockk = { module = "io.mockk:mockk", version.ref = "mockk" }
 postgresql = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
