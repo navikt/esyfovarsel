@@ -1,6 +1,6 @@
 [versions]
 apollo = "5.2.0"
-flyway = "13.14.0"
+flyway = "13.15.0"
 hikaricp = "7.1.0"
 jackson = "2.23.1"
 jackson3 = "3.3.1"
